@@ -366,7 +366,7 @@ public class H3Main {
                 m_viewParameters.getFarNodeAppearance()
                         .setColoringAttributes(attributes);
             }
-            break;
+                break;
 
             case ColorConfiguration.HUE:
                 throw new RuntimeException("NOT IMPLEMENTED");
@@ -419,7 +419,7 @@ public class H3Main {
                 m_viewParameters.getTreeLinkAppearance()
                         .setColoringAttributes(attributes);
             }
-            break;
+                break;
 
             case ColorConfiguration.HUE:
                 throw new RuntimeException("NOT IMPLEMENTED");
@@ -466,7 +466,7 @@ public class H3Main {
                 m_viewParameters.getNontreeLinkAppearance()
                         .setColoringAttributes(attributes);
             }
-            break;
+                break;
 
             case ColorConfiguration.HUE:
                 throw new RuntimeException("NOT IMPLEMENTED");
@@ -581,25 +581,25 @@ public class H3Main {
                 normalizeColorComponents(m_float3Temporary);
                 retval = makeColor(m_float3Temporary);
             }
-            break;
+                break;
 
             case ValueType._DOUBLE3: {
                 iterator.getDouble3Value(m_double3Temporary);
                 normalizeColorComponents(m_double3Temporary);
                 retval = makeColor(m_double3Temporary);
             }
-            break;
+                break;
 
             case ValueType._BOOLEAN:
-                //FALLTHROUGH
+            //FALLTHROUGH
             case ValueType._FLOAT:
-                //FALLTHROUGH
+            //FALLTHROUGH
             case ValueType._DOUBLE:
-                //FALLTHROUGH
+            //FALLTHROUGH
             case ValueType._STRING:
-                //FALLTHROUGH
+            //FALLTHROUGH
             case ValueType._ENUMERATION:
-                //FALLTHROUGH
+            //FALLTHROUGH
             default:
                 throw new RuntimeException();
         }
@@ -956,7 +956,7 @@ public class H3Main {
 
     private boolean layoutGraph
             (RenderingConfiguration renderingConfiguration,
-             boolean useExtendedPrecision) {
+                    boolean useExtendedPrecision) {
         H3GraphLayout layout = new H3GraphLayout
                 (renderingConfiguration.automaticExtendedPrecision);
 
@@ -1925,13 +1925,13 @@ public class H3Main {
             implements KeyListener, MouseListener, MouseMotionListener {
         public EventHandler
                 (H3ViewParameters parameters,
-                 H3Canvas3D canvas, H3RenderLoop renderLoop,
-                 NarrowingEventHandler narrowingHandler,
-                 int rootNode, int currentNode, int previousNode,
-                 H3Graph graph, Graph backingGraph,
-                 int[] nodeLabelAttributes, String[] nodeLabelAttributeNames,
-                 JTextField statusBar,
-                 boolean onScreenLabels, boolean automaticRefresh) {
+                        H3Canvas3D canvas, H3RenderLoop renderLoop,
+                        NarrowingEventHandler narrowingHandler,
+                        int rootNode, int currentNode, int previousNode,
+                        H3Graph graph, Graph backingGraph,
+                        int[] nodeLabelAttributes, String[] nodeLabelAttributeNames,
+                        JTextField statusBar,
+                        boolean onScreenLabels, boolean automaticRefresh) {
             m_parameters = parameters;
             m_canvas = canvas;
             m_canvas.addKeyListener(this);
@@ -2223,18 +2223,18 @@ public class H3Main {
                             displayAttributes(x, y);
                         }
                     } else //if (checkModifiers(modifiers, InputEvent.BUTTON3_MASK))
-                    {
-                        if (checkModifiers(modifiers, InputEvent.SHIFT_MASK)) {
-                            m_state = STATE_DISPLAYING_ATTRIBUTES;
-                            displayAttributes(x, y);
-                        } else if (checkModifiers(modifiers, InputEvent.CTRL_MASK)) {
-                            m_labelZOffsetCounter = 0;
-                            m_renderLoop.translate(swapCenterNodes());
-                        } else {
-                            m_labelZOffsetCounter = 0;
-                            translateDisplay(x, y);
+                        {
+                            if (checkModifiers(modifiers, InputEvent.SHIFT_MASK)) {
+                                m_state = STATE_DISPLAYING_ATTRIBUTES;
+                                displayAttributes(x, y);
+                            } else if (checkModifiers(modifiers, InputEvent.CTRL_MASK)) {
+                                m_labelZOffsetCounter = 0;
+                                m_renderLoop.translate(swapCenterNodes());
+                            } else {
+                                m_labelZOffsetCounter = 0;
+                                translateDisplay(x, y);
+                            }
                         }
-                    }
                     break;
 
                 case STATE_ROTATING_CONTINUOUS:
@@ -2287,11 +2287,11 @@ public class H3Main {
                 // unanticipated states.
 
                 case STATE_DISPLAYING_ATTRIBUTES:
-                    //FALLTHROUGH
+                //FALLTHROUGH
                 case STATE_ROTATING_INTERACTIVE:
-                    //FALLTHROUGH
+                //FALLTHROUGH
                 case STATE_ROTATING_INTERACTIVE_START:
-                    //FALLTHROUGH
+                //FALLTHROUGH
                 case STATE_ROTATING_CONTINUOUS_START:
                     //FALLTHROUGH
                     break;
@@ -2345,7 +2345,7 @@ public class H3Main {
                     break;
 
                 case STATE_WOBBLING:
-                    //FALLTHROUGH
+                //FALLTHROUGH
                 default:
                     throw new RuntimeException
                             ("Invalid state in EventHandler: mouseReleased in state "
@@ -2412,7 +2412,7 @@ public class H3Main {
                     break;
 
                 case STATE_WOBBLING:
-                    //FALLTHROUGH
+                //FALLTHROUGH
                 default:
                     throw new RuntimeException
                             ("Invalid state in EventHandler: mouseDragged in state "
@@ -2815,7 +2815,7 @@ public class H3Main {
 
         private void addAttributeValue
                 (StringBuffer buffer, ValueIterator iterator,
-                 boolean quoteStrings) {
+                        boolean quoteStrings) {
             switch (iterator.getType().getBaseType()) {
                 case ValueType._BOOLEAN:
                     buffer.append(iterator.getBooleanValue() ? 'T' : 'F');
@@ -2843,7 +2843,7 @@ public class H3Main {
                         buffer.append(value);
                     }
                 }
-                break;
+                    break;
 
                 case ValueType._FLOAT3:
                     iterator.getFloat3Value(m_float3LabelData);
@@ -2873,7 +2873,7 @@ public class H3Main {
                             m_backingGraph.getEnumerator(value);
                     buffer.append(enumerator.getName());
                 }
-                break;
+                    break;
 
                 default:
                     throw new RuntimeException();
@@ -2951,7 +2951,7 @@ public class H3Main {
         }
 
         public void populateAttributeMenus(H3GraphLoader graphLoader,
-                                           Graph graph) {
+                Graph graph) {
             m_attributeCache = new AttributeCache(graphLoader, graph);
             m_nodeColorSelection.populateAttributeMenus(m_attributeCache);
             m_treeLinkColorSelection.populateAttributeMenus(m_attributeCache);
@@ -3007,8 +3007,8 @@ public class H3Main {
 
         private void createPredefinedColorSchemes
                 (Map<String, JMenuItem> nodeMenuMap,
-                 Map<String, JMenuItem> treeLinkMenuMap,
-                 Map<String, JMenuItem> nontreeLinkMenuMap) {
+                        Map<String, JMenuItem> treeLinkMenuMap,
+                        Map<String, JMenuItem> nontreeLinkMenuMap) {
             ColorSchemeMaker maker = new ColorSchemeMaker
                     (nodeMenuMap, treeLinkMenuMap, nontreeLinkMenuMap);
             m_predefinedColorSchemes = new ArrayList<PredefinedColorScheme>();
@@ -3103,14 +3103,14 @@ public class H3Main {
                 implements ActionListener {
             public PredefinedColorScheme
                     (String name, JMenuItem nodeMenuItem,
-                     JMenuItem nodeTransparencyMenuItem,
-                     boolean nodeTransparency,
-                     JMenuItem treeLinkMenuItem,
-                     JMenuItem treeLinkTransparencyMenuItem,
-                     boolean treeLinkTransparency,
-                     JMenuItem nontreeLinkMenuItem,
-                     JMenuItem nontreeLinkTransparencyMenuItem,
-                     boolean nontreeLinkTransparency) {
+                            JMenuItem nodeTransparencyMenuItem,
+                            boolean nodeTransparency,
+                            JMenuItem treeLinkMenuItem,
+                            JMenuItem treeLinkTransparencyMenuItem,
+                            boolean treeLinkTransparency,
+                            JMenuItem nontreeLinkMenuItem,
+                            JMenuItem nontreeLinkTransparencyMenuItem,
+                            boolean nontreeLinkTransparency) {
                 this.name = name;
                 this.nodeMenuItem = nodeMenuItem;
                 this.nodeTransparencyMenuItem = nodeTransparencyMenuItem;
@@ -3169,8 +3169,8 @@ public class H3Main {
 
             public ColorSchemeMaker
                     (Map<String, JMenuItem> nodeMenuMap,
-                     Map<String, JMenuItem> treeLinkMenuMap,
-                     Map<String, JMenuItem> nontreeLinkMenuMap) {
+                            Map<String, JMenuItem> treeLinkMenuMap,
+                            Map<String, JMenuItem> nontreeLinkMenuMap) {
                 m_nodeMenuMap = nodeMenuMap;
                 m_treeLinkMenuMap = treeLinkMenuMap;
                 m_nontreeLinkMenuMap = nontreeLinkMenuMap;
@@ -3185,8 +3185,8 @@ public class H3Main {
 
             public PredefinedColorScheme make
                     (String name, String nodeColor, int nodeTransparencyType,
-                     String treeLinkColor, int treeLinkTransparencyType,
-                     String nontreeLinkColor, int nontreeLinkTransparencyType) {
+                            String treeLinkColor, int treeLinkTransparencyType,
+                            String nontreeLinkColor, int nontreeLinkTransparencyType) {
                 JMenuItem nodeMenuItem = findColor(m_nodeMenuMap, nodeColor);
                 JMenuItem treeLinkMenuItem =
                         findColor(m_treeLinkMenuMap, treeLinkColor);
@@ -3479,7 +3479,7 @@ public class H3Main {
 
         // List<String> attributes
         private JRadioButtonMenuItem[] createColorAttributeMenuCache
-        (List attributes, ButtonGroup buttonGroup) {
+                (List attributes, ButtonGroup buttonGroup) {
             JRadioButtonMenuItem[] retval = null;
             int numAttributes = attributes.size();
             if (numAttributes > 0) {
@@ -3658,7 +3658,7 @@ public class H3Main {
         }
 
         private void putChecked(Map<String, JMenuItem> map, String name,
-                                JMenuItem data) {
+                JMenuItem data) {
             if (map.put(name, data) != null) {
                 String msg = "INTERNAL ERROR: mapping already exists for `"
                         + name + "'";
@@ -3855,15 +3855,15 @@ public class H3Main {
 
         private final H3GraphLoader.AttributeTypeMatcher
                 m_scalarColorAttributeTypeMatcher =
-                new ScalarColorAttributeTypeMatcher();
+                        new ScalarColorAttributeTypeMatcher();
 
         private final H3GraphLoader.AttributeTypeMatcher
                 m_RGBColorAttributeTypeMatcher =
-                new RGBColorAttributeTypeMatcher();
+                        new RGBColorAttributeTypeMatcher();
 
         private final H3GraphLoader.AttributeTypeMatcher
                 m_selectionAttributeTypeMatcher =
-                new SelectionAttributeTypeMatcher();
+                        new SelectionAttributeTypeMatcher();
 
         ////////////////////////////////////////////////////////////////////
 

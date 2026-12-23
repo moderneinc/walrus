@@ -1,4 +1,5 @@
 package org.caida.walrus;//
+
 // The Walrus Graph Visualization Tool.
 // Copyright (C) 2000,2001,2002 The Regents of the University of California.
 // 
@@ -70,9 +71,9 @@ public final class H3Matrix4d {
     }
 
     public H3Matrix4d(MPReal m00, MPReal m01, MPReal m02, MPReal m03,
-                      MPReal m10, MPReal m11, MPReal m12, MPReal m13,
-                      MPReal m20, MPReal m21, MPReal m22, MPReal m23,
-                      MPReal m30, MPReal m31, MPReal m32, MPReal m33) {
+            MPReal m10, MPReal m11, MPReal m12, MPReal m13,
+            MPReal m20, MPReal m21, MPReal m22, MPReal m23,
+            MPReal m30, MPReal m31, MPReal m32, MPReal m33) {
         this.m00 = m00;
         this.m01 = m01;
         this.m02 = m02;
@@ -92,9 +93,9 @@ public final class H3Matrix4d {
     }
 
     public H3Matrix4d(double m00, double m01, double m02, double m03,
-                      double m10, double m11, double m12, double m13,
-                      double m20, double m21, double m22, double m23,
-                      double m30, double m31, double m32, double m33) {
+            double m10, double m11, double m12, double m13,
+            double m20, double m21, double m22, double m23,
+            double m30, double m31, double m32, double m33) {
         this.m00 = new MPReal(m00);
         this.m01 = new MPReal(m01);
         this.m02 = new MPReal(m02);
