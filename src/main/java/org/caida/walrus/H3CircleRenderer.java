@@ -1,4 +1,5 @@
 package org.caida.walrus;//
+
 // The Walrus Graph Visualization Tool.
 // Copyright (C) 2000,2001,2002 The Regents of the University of California.
 // 
@@ -31,7 +32,7 @@ public class H3CircleRenderer
     ////////////////////////////////////////////////////////////////////////
 
     public H3CircleRenderer(H3Graph graph, H3ViewParameters parameters,
-                            H3RenderQueue queue, H3RenderList list) {
+            H3RenderQueue queue, H3RenderList list) {
         m_graph = graph;
         m_parameters = parameters;
         m_renderQueue = queue;
@@ -136,8 +137,8 @@ public class H3CircleRenderer
     // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     private boolean computeDisplay(GraphicsContext3D gc,
-                                   int index, int count,
-                                   Transform3D transform) {
+            int index, int count,
+            Transform3D transform) {
         boolean retval = true;
 
         m_numDisplayedElements = index;
@@ -173,9 +174,9 @@ public class H3CircleRenderer
                 } else if (element.type == H3RenderQueue.Element.TYPE_TREE_LINK) {
                     m_renderList.addTreeLink(element.data);
                 } else //(type == H3RenderQueue.Element.TYPE_NONTREE_LINK)
-                {
-                    m_renderList.addNontreeLink(element.data);
-                }
+                    {
+                        m_renderList.addNontreeLink(element.data);
+                    }
             } else {
                 retval = false;
                 more = false;

@@ -79,7 +79,7 @@ public class H3ViewParameters {
     // labels are requested.  It should be reset to zero when some user
     // interaction causes all labels to be cleared.
     public void drawLabel
-    (GraphicsContext3D gc, double x, double y, int zOffset, String s) {
+            (GraphicsContext3D gc, double x, double y, int zOffset, String s) {
         boolean frontBufferRenderingState = gc.getFrontBufferRendering();
         gc.setBufferOverride(true);
         gc.setFrontBufferRendering(true);

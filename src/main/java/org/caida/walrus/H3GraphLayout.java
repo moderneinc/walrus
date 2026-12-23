@@ -1,4 +1,5 @@
 package org.caida.walrus;//
+
 // The Walrus Graph Visualization Tool.
 // Copyright (C) 2000,2001,2002 The Regents of the University of California.
 //
@@ -122,8 +123,8 @@ public class H3GraphLayout {
     }
 
     private void computeRadiiSubtree(H3Graph graph,
-                                     HyperbolicLayout layout,
-                                     int node) {
+            HyperbolicLayout layout,
+            int node) {
         int childIndex = graph.getNodeChildIndex(node);
         int nontreeIndex = graph.getNodeNontreeIndex(node);
 
@@ -161,9 +162,9 @@ public class H3GraphLayout {
     }
 
     private void computeAnglesSubtree(H3Graph graph,
-                                      HyperbolicLayout layout,
-                                      Children children,
-                                      int node, int level) {
+            HyperbolicLayout layout,
+            Children children,
+            int node, int level) {
         int childIndex = graph.getNodeChildIndex(node);
         int nontreeIndex = graph.getNodeNontreeIndex(node);
 
@@ -193,9 +194,9 @@ public class H3GraphLayout {
     }
 
     private void computeAnglesNode(H3Graph graph,
-                                   HyperbolicLayout layout,
-                                   Children children,
-                                   int node) {
+            HyperbolicLayout layout,
+            Children children,
+            int node) {
         double rp = layout.radius[node];
 
         // Position the first child at the pole.
@@ -246,9 +247,9 @@ public class H3GraphLayout {
     }
 
     private void computeAnglesNode2(H3Graph graph,
-                                    HyperbolicLayout layout,
-                                    Children children,
-                                    int node, int level) {
+            HyperbolicLayout layout,
+            Children children,
+            int node, int level) {
         final boolean SUBTREE_3_AVG = false;
         final boolean SUBTREE_3_CENTROID = true;
 
@@ -542,10 +543,10 @@ public class H3GraphLayout {
     }
 
     private void spreadChildrenEvenly2(HyperbolicLayout layout,
-                                       Children children,
-                                       int first, int last,
-                                       double excess,
-                                       boolean positiveTheta) {
+            Children children,
+            int first, int last,
+            double excess,
+            boolean positiveTheta) {
         int total = last - first + 1;
         for (int i = 1; i < total; i++) {
             double delta = i * excess / total;
@@ -561,9 +562,9 @@ public class H3GraphLayout {
     }
 
     private void spreadChildrenEvenly(HyperbolicLayout layout,
-                                      Children children,
-                                      int first, int last,
-                                      double excess) {
+            Children children,
+            int first, int last,
+            double excess) {
         int total = last - first + 1;
         for (int i = 1; i < total; i++) {
             double delta = i * excess / total;
@@ -585,7 +586,7 @@ public class H3GraphLayout {
     // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     private void computeCoordinates(H3Graph graph,
-                                    HyperbolicLayout layout) {
+            HyperbolicLayout layout) {
         // The root node is always positioned at the origin.
         int rootNode = graph.getRootNode();
         graph.setNodeLayoutCoordinates(rootNode, H3Transform.ORIGIN4);
@@ -593,9 +594,9 @@ public class H3GraphLayout {
     }
 
     private void computeCoordinatesSubtree(H3Graph graph,
-                                           HyperbolicLayout layout,
-                                           Matrix4d parentTransform,
-                                           int parent) {
+            HyperbolicLayout layout,
+            Matrix4d parentTransform,
+            int parent) {
         int childIndex = graph.getNodeChildIndex(parent);
         int nontreeIndex = graph.getNodeNontreeIndex(parent);
 
@@ -672,7 +673,7 @@ public class H3GraphLayout {
     // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     private void computeCoordinatesMP(H3Graph graph,
-                                      HyperbolicLayout layout) {
+            HyperbolicLayout layout) {
         MPGlobal.setMaximumPrecision(new MPPrecision(30));
 
         // The root node is always positioned at the origin.
@@ -683,9 +684,9 @@ public class H3GraphLayout {
     }
 
     private void computeCoordinatesSubtreeMP(H3Graph graph,
-                                             HyperbolicLayout layout,
-                                             H3Matrix4d parentTransform,
-                                             int parent) {
+            HyperbolicLayout layout,
+            H3Matrix4d parentTransform,
+            int parent) {
         int childIndex = graph.getNodeChildIndex(parent);
         int nontreeIndex = graph.getNodeNontreeIndex(parent);
 

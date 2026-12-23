@@ -1,4 +1,5 @@
 package org.caida.walrus;//
+
 // The Walrus Graph Visualization Tool.
 // Copyright (C) 2000,2001,2002 The Regents of the University of California.
 // 
@@ -33,9 +34,9 @@ public class H3NonadaptiveRenderLoop
     ////////////////////////////////////////////////////////////////////////
 
     public H3NonadaptiveRenderLoop(H3Graph graph, H3Canvas3D canvas,
-                                   H3ViewParameters parameters,
-                                   H3RenderList renderList,
-                                   boolean useNodeSizes) {
+            H3ViewParameters parameters,
+            H3RenderList renderList,
+            boolean useNodeSizes) {
         USE_NODE_SIZES = useNodeSizes;
 
         m_graph = graph;
