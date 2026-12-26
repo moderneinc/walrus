@@ -277,12 +277,6 @@ public class H3GraphLoader {
         return retval;
     }
 
-    ////////////////////////////////////////////////////////////////////////
-    // PRIVATE FIELDS
-    ////////////////////////////////////////////////////////////////////////
-
-    private static final boolean DEBUG_PRINT = true;
-
     private static final String SPANNING_TREE_QUALIFIER = "spanning_tree";
     private static final String ROOT_ATTRIBUTE = "root";
     private static final String TREE_LINK_ATTRIBUTE = "tree_link";

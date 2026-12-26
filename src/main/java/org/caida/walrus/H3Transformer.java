@@ -336,10 +336,6 @@ public class H3Transformer
         }
     }
 
-    private boolean checkNodeVisited(int node, int iteration) {
-        return m_visited[node] == iteration;
-    }
-
     private boolean markNodeVisited(int node, int iteration) {
         boolean retval = (m_visited[node] == iteration);
         if (!retval) {
