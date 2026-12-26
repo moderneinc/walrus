@@ -192,59 +192,6 @@ public class H3GraphLayout {
         }
     }
 
-    private void computeAnglesNode(H3Graph graph,
-                                   HyperbolicLayout layout,
-                                   Children children,
-                                   int node) {
-        double rp = layout.radius[node];
-
-        // Position the first child at the pole.
-
-        Children.Child first = children.getChild(0);
-        layout.theta[first.node] = 0.0;
-        layout.phi[first.node] = 0.0;
-
-        // Position the remaining children.
-
-        int numChildren = children.getNumChildren();
-        if (numChildren > 1) {
-            Children.Child second = children.getChild(1);
-
-            // deltaPhi: half the phi angle subtended by the current band
-            // phi: the phi of the center of the current band
-            // theta: the theta of the beginning of the current child
-
-            double deltaPhi = computeDeltaPhi(second.radius, rp);
-            double phi = computeDeltaPhi(first.radius, rp) + deltaPhi;
-            double theta = computeDeltaTheta(second.radius, rp, phi);
-
-            layout.theta[second.node] = theta;
-            layout.phi[second.node] = phi;
-
-            theta += theta;  // advance just past 2nd child
-
-            for (int i = 2; i < numChildren; i++) {
-                Children.Child child = children.getChild(i);
-                double deltaTheta = computeDeltaTheta(child.radius, rp, phi);
-                double centerTheta = theta + deltaTheta;
-
-                if (centerTheta + deltaTheta > H3Math.TWO_PI) {
-                    phi += deltaPhi;  // + half the angle of the current band
-                    deltaPhi = computeDeltaPhi(child.radius, rp);
-                    phi += deltaPhi;  // + half the angle of the next band
-
-                    deltaTheta = computeDeltaTheta(child.radius, rp, phi);
-                    centerTheta = deltaTheta;
-                }
-
-                layout.theta[child.node] = centerTheta;
-                layout.phi[child.node] = phi;
-
-                theta = centerTheta + deltaTheta;
-            }
-        }
-    }
-
     private void computeAnglesNode2(H3Graph graph,
                                     HyperbolicLayout layout,
                                     Children children,
@@ -908,34 +855,10 @@ public class H3GraphLayout {
             m_centerC.z = 0.0;
         }
 
-        private void makeAcute() {
-            double a = m_radiusB + m_radiusC;
-            double b = m_radiusA + m_radiusC;
-            double c = m_radiusA + m_radiusB;
-
-            double a2 = a * a;
-            double b2 = b * b;
-            double c2 = c * c;
-
-            if (a2 + b2 < c2) {
-                m_radiusC = makeAngleRight(m_radiusA, m_radiusB);
-            } else if (b2 + c2 < a2) {
-                m_radiusA = makeAngleRight(m_radiusB, m_radiusC);
-            } else if (c2 + a2 < b2) {
-                m_radiusB = makeAngleRight(m_radiusA, m_radiusC);
-            }
-        }
-
         private double computeAngle(double a, double b, double c) {
             // Compute the angle C using the law of cosines.
 
             return Math.acos((a * a + b * b - c * c) / (2.0 * a * b));
-        }
-
-        private double makeAngleRight(double a, double b) {
-            double c = a + b;
-
-            return (-c + Math.sqrt(c * c + 4 * a * b)) / 2.0;
         }
 
         //------------------------------------------------------------------
