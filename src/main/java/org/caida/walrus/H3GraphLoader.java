@@ -1,4 +1,5 @@
 package org.caida.walrus;//
+
 // The Walrus Graph Visualization Tool.
 // Copyright (C) 2000,2001,2002 The Regents of the University of California.
 // 
@@ -168,7 +169,7 @@ public class H3GraphLoader {
 
     private void checkAttributeType
             (Graph graph, String qualifierType, String attributeName,
-             int attribute, ValueType type)
+                    int attribute, ValueType type)
             throws InvalidGraphDataException {
         AttributeDefinitionIterator iterator =
                 graph.getAttributeDefinition(attribute);
@@ -184,7 +185,7 @@ public class H3GraphLoader {
     ///////////////////////////////////////////////////////////////////////
 
     private void populateLinks(H3Graph retval, Graph graph, IDMap map,
-                               int treeLinkAttribute) {
+            int treeLinkAttribute) {
         BitSet treeLinksMap = createTreeLinksMap(graph, treeLinkAttribute);
 
         NodeIterator nodeIterator = graph.getNodes();

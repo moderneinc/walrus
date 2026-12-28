@@ -1,4 +1,5 @@
 package org.caida.walrus;//
+
 // The Walrus Graph Visualization Tool.
 // Copyright (C) 2000,2001,2002 The Regents of the University of California.
 // 
@@ -109,7 +110,7 @@ public class H3Transform {
 
     /* NOTE: The points a and b must not both be the origin. */
     public static H3Matrix4d buildCanonicalOrientation
-    (H3Point4d a, H3Point4d b) {
+            (H3Point4d a, H3Point4d b) {
         /* local scratch variables; will be transformed */
         H3Point4d pa = new H3Point4d(a);
         H3Point4d pb = new H3Point4d(b);

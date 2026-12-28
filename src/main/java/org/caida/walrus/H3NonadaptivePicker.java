@@ -30,7 +30,7 @@ public class H3NonadaptivePicker
     ////////////////////////////////////////////////////////////////////////
 
     public H3NonadaptivePicker(H3Graph graph, H3Canvas3D canvas,
-                               H3ViewParameters parameters) {
+            H3ViewParameters parameters) {
         super(graph, canvas, parameters);
 
         m_numNodes = graph.getNumNodes();

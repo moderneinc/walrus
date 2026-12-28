@@ -338,7 +338,7 @@ public class H3Graph {
     }
 
     public void setNodeLayoutCoordinates(int node, double x, double y,
-                                         double z, double w) {
+            double z, double w) {
         m_nodes.layoutX[node] = x;
         m_nodes.layoutY[node] = y;
         m_nodes.layoutZ[node] = z;
@@ -649,7 +649,7 @@ public class H3Graph {
 
     // The input node itself is assumed to have been taken care of.
     private void setNeighborhoodDisplayability
-    (int node, int distance, int maxDistance) {
+            (int node, int distance, int maxDistance) {
         boolean isDisplayable = (distance < maxDistance);
 
         int start = getNodeChildIndex(node);

@@ -121,7 +121,7 @@ public class H3TransformQueueTester {
     ////////////////////////////////////////////////////////////////////////
 
     private static void insertIntoQueue(H3TransformQueue queue,
-                                        int n, double r) {
+            int n, double r) {
         System.out.println("Inserting (" + n + ", " + r + ")");
 
         try {

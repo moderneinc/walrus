@@ -1,4 +1,5 @@
 package org.caida.walrus;//
+
 // The Walrus Graph Visualization Tool.
 // Copyright (C) 2000,2001,2002 The Regents of the University of California.
 // 
@@ -37,7 +38,7 @@ public class H3Circle {
     }
 
     public void drawGeometry(GraphicsContext3D gc, double radius,
-                             double x, double y) {
+            double x, double y) {
         establishTransform(gc, radius, x, y);
         gc.draw(m_lines);
     }
@@ -49,7 +50,7 @@ public class H3Circle {
     // ===================================================================
 
     private void establishTransform(GraphicsContext3D gc, double radius,
-                                    double x, double y) {
+            double x, double y) {
         Vector3d t = new Vector3d(x, y, 0.0);
         Transform3D translation = new Transform3D();
         translation.set(radius, t);  // (scale, translation)
