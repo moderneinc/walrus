@@ -1,5 +1,4 @@
 package org.caida.walrus;//
-
 // The Walrus Graph Visualization Tool.
 // Copyright (C) 2000,2001,2002 The Regents of the University of California.
 // 
@@ -32,8 +31,8 @@ public class H3AdaptivePicker
     ////////////////////////////////////////////////////////////////////////
 
     public H3AdaptivePicker(H3Graph graph, H3Canvas3D canvas,
-            H3ViewParameters parameters,
-            H3RenderQueue queue) {
+                            H3ViewParameters parameters,
+                            H3RenderQueue queue) {
         super(graph, canvas, parameters);
 
         m_renderQueue = queue;

@@ -1,5 +1,4 @@
 package org.caida.walrus;//
-
 // The Walrus Graph Visualization Tool.
 // Copyright (C) 2000,2001,2002 The Regents of the University of California.
 //
