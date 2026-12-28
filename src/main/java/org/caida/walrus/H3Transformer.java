@@ -1,5 +1,4 @@
 package org.caida.walrus;//
-
 // The Walrus Graph Visualization Tool.
 // Copyright (C) 2000,2001,2002 The Regents of the University of California.
 // 
@@ -33,7 +32,7 @@ public class H3Transformer
     ////////////////////////////////////////////////////////////////////////
 
     public H3Transformer(H3Graph graph, H3RenderQueue queue,
-            boolean transformNontreeLinks) {
+                         boolean transformNontreeLinks) {
         m_visited = new int[graph.getNumNodes()];
         m_startingNode = graph.getRootNode();
         m_graph = graph;
@@ -175,9 +174,9 @@ public class H3Transformer
                         break;
 
                     case STATE_SHUTDOWN:
-                    //FALLTHROUGH
+                        //FALLTHROUGH
                     case STATE_IDLE:
-                    //FALLTHROUGH
+                        //FALLTHROUGH
                     default:
                         throw new RuntimeException("Invalid state: " + m_state);
                 }

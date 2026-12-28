@@ -1,5 +1,4 @@
 package org.caida.walrus;//
-
 // The Walrus Graph Visualization Tool.
 // Copyright (C) 2000,2001,2002 The Regents of the University of California.
 // 
@@ -32,7 +31,7 @@ public class H3PointRenderList
     ////////////////////////////////////////////////////////////////////////
 
     public H3PointRenderList(H3Graph graph, boolean useNodeSizes,
-            boolean includeColors) {
+                             boolean includeColors) {
         this(graph, useNodeSizes,
                 true, includeColors,
                 true, includeColors,
@@ -40,13 +39,13 @@ public class H3PointRenderList
     }
 
     public H3PointRenderList(H3Graph graph,
-            boolean useNodeSizes,
-            boolean includeNodes,
-            boolean includeNodeColor,
-            boolean includeTreeLinks,
-            boolean includeTreeLinkColor,
-            boolean includeNontreeLinks,
-            boolean includeNontreeLinkColor) {
+                             boolean useNodeSizes,
+                             boolean includeNodes,
+                             boolean includeNodeColor,
+                             boolean includeTreeLinks,
+                             boolean includeTreeLinkColor,
+                             boolean includeNontreeLinks,
+                             boolean includeNontreeLinkColor) {
         m_graph = graph;
 
         USE_NODE_SIZES = useNodeSizes;
@@ -386,7 +385,7 @@ public class H3PointRenderList
     ////////////////////////////////////////////////////////////////////////
 
     private void drawGeometry(GraphicsContext3D gc, Geometry geometry,
-            Appearance appearance) {
+                              Appearance appearance) {
         Appearance currentAppearance = null;
 
         if (appearance != null) {
